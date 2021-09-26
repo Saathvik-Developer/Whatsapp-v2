@@ -191,7 +191,7 @@ function ChatScreen({ chat, messages }) {
         <IconButton disabled={!input} >
         <SendIcon
           type="submit"
-          disabled={!enabled}
+         
           onClick={sendMessage}
         />  
         </IconButton>
