@@ -180,7 +180,7 @@ function ChatScreen({ chat, messages }) {
           {isOpen ? <KeyboardIcon/> : <InsertEmoticonIcon/>}
           {/* <KeyboardIcon onClick={() => setIsopen(false)} xs={{display:`$(isOpen ? "none" : "inline")`}}/> */}
         </IconButton>
-        <Input value={input} onSubmit={(e) => e.preventDefault()} onChange={(e) => setInput(e.target.value)} onKeyPress={(e => e.key === "Enter" ? sendMessage(e) : null)}/>
+        <Input value={input} onSubmit={(e) => e.preventDefault()} onChange={(e) => setInput(e.target.value)} onKeyPress={(e => e.key === "Enter" && input? sendMessage(e) : null)}/>
         {emojiPicker}
         <IconButton>
         <Popup trigger={<MicIcon/>} >
@@ -188,10 +188,9 @@ function ChatScreen({ chat, messages }) {
         </Popup>
         
         </IconButton>
-        <IconButton disabled={!input} >
+        <IconButton disabled={!enabled} >
         <SendIcon
           type="submit"
-         
           onClick={sendMessage}
         />  
         </IconButton>
